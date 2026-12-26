@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DEFAULT_GAME_NAME = "Arrow2";
+  const DEFAULT_GAME_NAME = "Cable Untangle";
   const DEFAULT_DEVELOPER_NAME = "the game developer";
   const MAX_GAME_NAME_LENGTH = 80;
   const config = window.PRIVACY_POLICY_CONFIG || {};
@@ -13,6 +13,7 @@
     const name = requestedName
       .normalize("NFKC")
       .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, MAX_GAME_NAME_LENGTH);

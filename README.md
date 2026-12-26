@@ -7,25 +7,25 @@
 部署后可使用以下地址：
 
 ```text
-https://你的域名/index.html?name=Arrow2
-https://你的域名/?name=Arrow2
+https://你的域名/index.html?name=Cable%20Untangle
+https://你的域名/?name=Cable%20Untangle
 ```
 
-将 `Arrow2` 换成其他游戏名即可。名称包含空格或特殊字符时需要进行 URL 编码，例如：
+将 `Cable%20Untangle` 换成其他游戏名即可。`%20` 表示空格；也可以传入驼峰形式（例如 `CableUntangle`），页面会自动显示为空格分隔的名称。其他特殊字符需要进行 URL 编码，例如：
 
 ```text
-https://你的域名/?name=Arrow%202
+https://你的域名/?name=My%20Puzzle%20Game
 ```
 
-未提供 `name` 或参数为空白时，默认显示 `Arrow2`。页面通过 `textContent` 设置名称，不会把查询参数当作 HTML 执行。
+未提供 `name` 或参数为空白时，默认显示 `Cable Untangle`。页面通过 `textContent` 设置名称，不会把查询参数当作 HTML 执行。
 
 ## 上线前配置
 
 编辑 `config.js`：
 
-- `developerName`：开发者或运营主体名称；
-- `contactEmail`：隐私咨询和数据删除请求邮箱，**上架 Google Play 前建议填写**；
-- `contactUrl`：未填写邮箱时使用的联系方式页面，当前默认指向本仓库的 GitHub Issues；
+- `developerName`：Google Play 商品详情中显示的开发者或运营主体名称；
+- `contactEmail`：隐私咨询和数据删除请求邮箱；
+- `contactUrl`：未填写邮箱时使用的联系方式页面；
 - `lastUpdated`：隐私政策更新日期，修改政策内容时应同步更新。
 
 ## 本地预览
@@ -34,20 +34,19 @@ https://你的域名/?name=Arrow%202
 python3 -m http.server 8080
 ```
 
-打开 <http://localhost:8080/?name=Arrow2>。
+打开 <http://localhost:8080/?name=Cable%20Untangle>。
 
 也可以直接用浏览器打开 `index.html`，但使用本地 HTTP 服务更接近线上环境。
 
 ## 部署到 Vercel
 
-1. 在 Vercel 中选择 **Add New… → Project**，导入 `dminigame/privacy` 仓库。
-2. Framework Preset 选择 **Other**。
-3. Build Command 留空，Output Directory 留空（或填写 `.`）。
-4. 点击 Deploy。无需环境变量，也无需安装依赖。
+若项目已连接 GitHub 仓库，提交并推送到生产分支（通常是 `main`）后，Vercel 会自动创建部署。查看 **Vercel → 项目 → Deployments**，确认最新部署成功即可。
+
+也可以在 Vercel 的 **Deployments** 页面找到最新部署，打开右侧菜单选择 **Redeploy**。一般不需要重新导入项目或修改构建设置。
 
 ## 复用注意事项
 
-当前政策依据 Arrow2 所使用的自有统计 SDK 行为编写，涵盖设备与应用信息、随机标识、会话和关卡事件、崩溃诊断、本地存储及网络请求等。
+当前政策依据 Cable Untangle 所使用的自有统计 SDK 行为编写，涵盖设备与应用信息、随机标识、会话和关卡事件、崩溃诊断、本地存储及网络请求等。
 
 它不能自动适配所有游戏。如果新游戏增加广告、广告 ID、账号登录、支付、第三方统计、推送、精准定位、通讯录或其他新的数据处理行为，必须同步修改 `index.html` 的政策正文，并更新 Google Play 的 Data safety 声明。仅修改 `name` 不会更新数据披露内容。
 

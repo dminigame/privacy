@@ -6,8 +6,8 @@
  * that can receive privacy and data-deletion requests.
  */
 window.PRIVACY_POLICY_CONFIG = {
-  developerName: "dminigame",
-  contactEmail: "",
-  contactUrl: "https://github.com/dminigame/privacy/issues",
-  lastUpdated: "December 21, 2026"
+  developerName: "XQON TECHNOLOGY LIMITED",
+  contactEmail: "ljj84914009@gmail.com",
+  contactUrl: "https://xqon.net/",
+  lastUpdated: "December 26, 2026"
 };
