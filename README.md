@@ -51,3 +51,13 @@ python3 -m http.server 8080
 它不能自动适配所有游戏。如果新游戏增加广告、广告 ID、账号登录、支付、第三方统计、推送、精准定位、通讯录或其他新的数据处理行为，必须同步修改 `index.html` 的政策正文，并更新 Google Play 的 Data safety 声明。仅修改 `name` 不会更新数据披露内容。
 
 本页面不加载广告、第三方字体、统计脚本或追踪 Cookie；Vercel 等托管服务仍可能按其政策处理标准服务器和网络日志。
+
+## iOS 产品页（2026-12-31）
+
+Vercel routes 在静态文件前匹配 / 与 /index.html。仅 v=2 以及未传 v 的 Unplug Rush: Cable Puzzle 精确名称交给 api/policy.js，其他地址保留原静态页面。请使用 Vercel 部署，不要只上传静态文件。旧游戏链接固定用于 iOS，其他平台请显式使用原 v=1 或单独审核过的政策。
+
+- /?name=Unplug%20Rush:%20Cable%20Puzzle
+- /?v=2&type=ios&name=TidyFin:%20Photo%20Cleaner&ext=1
+- /?v=2&type=ios&name=Unplug%20Rush:%20Cable%20Puzzle&ext=2
+
+page 可选 privacy、terms、support、delete。lang 可选 en、zh-CN、zh-TW，默认按 Accept-Language 选择。新增产品需登记 ext、名称、平台及各语言正文，不接受自由拼接政策。暂未登记的 V2 平台返回 404。修改后运行 node test.cjs 并在部署环境核对入口。静态站点原 config.js 不控制新版页脚。

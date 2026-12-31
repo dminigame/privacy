@@ -1,0 +1,6 @@
+{
+  "routes": [
+    {"src":"/(index\\.html)?$","has":[{"type":"query","key":"v","value":"2"}],"dest":"/api/policy"},
+    {"src":"/(index\\.html)?$","has":[{"type":"query","key":"name","value":"Unplug Rush: Cable Puzzle"}],"missing":[{"type":"query","key":"v"}],"dest":"/api/policy"}
+  ]
+}
